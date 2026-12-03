@@ -1,27 +1,37 @@
 # চরিত্র
 
-নিয়মিত চরিত্র তিনজন: আরিফ, নীরা ও রাফি। নতুন নিয়মিত চরিত্র যোগ করলে এই নথি, product timeline এবং প্রভাবিত chapter-গুলো একসঙ্গে সামঞ্জস্য করতে হবে.
+নিয়মিত চরিত্র তিনজন: আরিফ, নীরা ও রাফি। গল্পের প্রতিটি security problem business decision, product requirement অথবা engineering trade-off থেকে আসবে। নতুন recurring character যোগ করলে এই নথি, timeline এবং প্রভাবিত chapter update করতে হবে।
 
 ## আরিফ
 
-আরিফ নতুন software engineer। সে KenaKata বানায়।
+আরিফ KenaKata-র backend-focused software engineer। সে system-এর প্রথম সংস্করণ তৈরি করে এবং product বড় হওয়ার সঙ্গে architecture-ও বদলায়।
 
-Backend development জানে। Security সম্পর্কে basic knowledge আছে, কিন্তু এখনো গভীর mental model তৈরি হয়নি। নতুন একটা সিস্টেম দেখে নিজে থেকে threat আর trade-off বের করতে পারে না। সহজ কিন্তু ভাঙা সমাধানগুলো সাধারণত তার প্রথম চেষ্টা।
+সে programming জানে, কিন্তু শুরুতে security mental model অসম্পূর্ণ। Feature আগে কাজ করাতে চায়। তার প্রথম design happy path-এ ঠিক থাকলেও attacker, legacy behavior, business boundary বা operational failure বিবেচনা করে না।
+
+তার ভুলগুলোকে বোকামি হিসেবে দেখানো হবে না। এগুলো বাস্তব engineering pressure: সময়, complexity, product requirement ও অসম্পূর্ণ threat model থেকে আসে।
 
 ## নীরা
 
-নীরা product আর business-এর মানুষ। আরিফের সঙ্গে KenaKata বানায়। রাফির কর্মচারী নয়।
+নীরা KenaKata-র product manager এবং business analyst। সে customer ও business-এর প্রয়োজন বোঝে, requirement স্পষ্ট করে এবং নতুন capability-র প্রস্তাব আনে।
 
-সে এমন দাবি আনে, যেগুলো পরে নতুন security সমস্যা হয়। যেমন:
+তার requirement-গুলো security problem-এর স্বাভাবিক উৎস:
 
-> “User যেন Google দিয়ে login করতে পারে।”
+> “রাফির ব্যবসায় নতুন branch খুলেছে। প্রতিটি branch-এর employee যেন নিজের কাজ করতে পারে।”
 
-> “Team member যোগ করতে হবে।”
+> “Owner যেন mobile থেকে সব sales দেখতে পারে, কিন্তু employee যেন অন্য branch-এর data না দেখে।”
 
-> “Admin যেন refund করতে পারে।”
+> “একটি inventory application-কে KenaKata-র সঙ্গে connect করতে হবে।”
+
+> “Refund approve করার আগে আবার পরিচয় যাচাই করা উচিত।”
+
+নীরা security control নির্ধারণ করে না। সে business outcome ও constraint দেয়; আরিফের কাজ সেগুলোকে নিরাপদ system design-এ রূপ দেওয়া।
 
 ## রাফি
 
-রাফি KenaKata-এর early customer। একটা ছোট online পোশাকের দোকান চালায়।
+রাফি KenaKata-র প্রথম customer। সে একটি পোশাকের দোকান দিয়ে শুরু করে। ব্যবসা বাড়ার সঙ্গে একাধিক branch, employee, supplier এবং বেশি transaction হয়।
 
-শুরুতে ওই একটা দোকানই পুরো অ্যাপ। পরে ওই দোকান একটা organization হয়। Organization, team, role, resource কার, আর third-party integration — এসব তার দোকানের দরকার থেকে আসে।
+রাফির business growth-ই product evolution-এর anchor। তার দোকান প্রথমে single-tenant application-এর একমাত্র business। পরে সেটি KenaKata-র একটি Organization হয়। অন্য retail business-ও platform-এ যুক্ত হয়।
+
+## অন্যান্য মানুষ
+
+Chapter-এ প্রয়োজন অনুযায়ী employee, customer, supplier বা external application-এর প্রতিনিধি আসতে পারে। প্রত্যেককে recurring character বানানোর দরকার নেই। কোনো নতুন চরিত্রের স্থায়ী ভূমিকা থাকলে canonical নথি update করো।
