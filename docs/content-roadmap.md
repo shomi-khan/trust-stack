@@ -75,7 +75,7 @@ Canonical truth:
 - [ ] Review chapters 9–15 for mobile-first token lifecycle and correct SPA chronology.
 - [ ] Rewrite chapter 16 around tenant and branch resource ownership, not only guessed identifiers.
 - [ ] Expand OAuth/OIDC briefs 17–23 with a consistent external-integration narrative.
-- [ ] Expand MFA, machine identity and capstone briefs 24–26.
+- [x] Expand and review MFA, machine identity and capstone briefs 24–26.
 
 ### P3: Editorial and technical review
 - [ ] Check every Mermaid diagram for actor, direction, decision labels and failure paths.
