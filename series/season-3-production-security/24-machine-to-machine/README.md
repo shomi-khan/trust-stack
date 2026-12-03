@@ -25,7 +25,7 @@ Commerce service invoice তৈরি করতে Billing service-কে ডা
 - **Workload identity:** software workload-এর নিজস্ব পরিচয়; এটি কোনো human User নয়।
 - **Credential:** identity প্রমাণের উপাদান, যেমন short-lived certificate বা token।
 - **mTLS:** mutual TLS; client ও server উভয়েই certificate দিয়ে একে অন্যের পরিচয় যাচাই করে এবং encrypted channel স্থাপন করে। mTLS নিজে business authorization নির্ধারণ করে না।
-- **Audience:** token বা credential কোন service-এর উদ্দেশ্যে issue করা হয়েছে, সেই সীমা। ভুল audience-এর credential গ্রহণ করা যাবে না।
+- **Audience:** token কোন resource/service-এর উদ্দেশ্যে issue করা হয়েছে, সেই সীমা। Token গ্রহণকারী service-কে audience মিলিয়ে দেখতে হবে। mTLS client certificate নিজে OAuth access token-এর মতো audience claim বহন করে না; দুই credential type-এর validation গুলিয়ে ফেলা যাবে না।
 
 ## আলোচ্য বিষয়
 
