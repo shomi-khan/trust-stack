@@ -58,10 +58,12 @@ sequenceDiagram
     participant K as KenaKata
     participant G as Google
     U->>K: Sign in with Google
-    K->>G: OIDC Authorization Request
+    K-->>U: Redirect to Google authorization endpoint
+    U->>G: OIDC Authorization Request
     G->>U: Authenticate and consent if needed
-    G->>K: Authorization Response
-    K->>G: Exchange code for tokens
+    G-->>U: Redirect with authorization response
+    U->>K: Callback with authorization response
+    K->>G: Exchange authorization code for tokens
     G-->>K: ID Token
     K->>K: Validate signature, iss, aud, exp, nonce
     K->>K: Resolve local User using (iss, sub)
