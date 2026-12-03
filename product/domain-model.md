@@ -31,7 +31,6 @@ User
   |                         |
   |                         +---- Branch
   |                         |       +---- Inventory
-  |                         |       +---- BranchAccess
   |                         +---- Product
   |                         +---- Supplier
   |                         +---- Customer
@@ -42,12 +41,14 @@ User
   +---- Session
   +---- ExternalIdentity
 
+Membership ---- BranchAccess ---- Branch
+
 ServiceIdentity ---- Service
 ~~~
 
 একজন User একাধিক Organization-এর member হতে পারে। একটি Membership ঠিক একটি User ও একটি Organization-কে যুক্ত করে। Role Membership-এ থাকে, User-এর global profile-এ নয়।
 
-একটি Organization-এর একাধিক Branch থাকতে পারে। Branch সবসময় একটি Organization-এর। BranchAccess কোনো Membership-কে নির্দিষ্ট Branch-এ কাজ করার scope দেয়। Organization-wide permission এবং branch-scoped permission এক জিনিস নয়।
+একটি Organization-এর একাধিক Branch থাকতে পারে। Branch সবসময় একটি Organization-এর। BranchAccess হলো Membership ও Branch-এর মধ্যকার association; এটি নির্ধারণ করে কোন Membership কোন Branch-এ কাজ করতে পারে। Organization-wide permission এবং branch-scoped permission এক জিনিস নয়।
 
 Product, Supplier, Customer, Sale/Order এবং OAuthClient একটি Organization-এর মালিকানাধীন। Inventory একটি Organization-এর Product এবং একটি Branch-এর সঙ্গে যুক্ত। Branch-specific Sale/Order-এর Branch-ও একই Organization-এর হতে হবে।
 
@@ -55,9 +56,14 @@ Session ও ExternalIdentity একজন User-এর সঙ্গে যুক�
 
 ## Canonical role
 
-~~~text
-Owner > Admin > Member > Viewer
-~~~
+Canonical role-গুলো হলো:
+
+- Owner
+- Admin
+- Member
+- Viewer
+
+এগুলোকে স্বয়ংক্রিয় inheritance-সহ strict hierarchy হিসেবে ধরে নেওয়া যাবে না। কোন role কী করতে পারবে, তা action, resource, Organization scope ও Branch scope-এর সঙ্গে মিলিয়ে নির্ধারণ করতে হবে।
 
 | Role | সাধারণ সীমা |
 | --- | --- |
