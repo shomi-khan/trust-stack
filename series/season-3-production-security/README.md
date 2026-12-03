@@ -1,37 +1,25 @@
-# Season 3 — Production Security
+# Season 3: Production Security
 
-অধ্যায় ২৩–২৬। সব chapter brief প্রস্তুত; পূর্ণাঙ্গ article লেখা বাকি।
+এই season-এ KenaKata-র security decision-গুলোকে sensitive business operation, backend service boundary এবং সম্পূর্ণ architecture-এর মধ্যে দেখা হবে।
 
-শেষ ছবি [architecture](../../product/architecture.md)-এ। সেটা শেষ অবস্থা। আগের অধ্যায় সেটাকে বর্তমান system ধরে নেবে না। কখন কী চালু হয়, সেটা [timeline](../../product/timeline.md)-এ।
+## এই season-এ কী শিখবে
 
-## এই Season কেন পড়ব?
+- Sensitive operation-এর জন্য MFA ও step-up authentication
+- Human identity এবং machine identity-র পার্থক্য
+- Service-to-service authentication ও authorization
+- Tenant, branch, client এবং service boundary একসঙ্গে বিবেচনা
+- End-to-end security architecture ও residual risk
 
-একটা দোকানের login দিয়ে পুরো SaaS চলে না। Refund-এর মতো কাজে আরেক ধাপ লাগে। Service যখন আরেক service-কে ডাকে, সেখানে মানুষের session কাজ করে না। আগের সব সিদ্ধান্ত এক architecture-তে বসাতে হয়।
+## গল্পের progression
 
-Capstone-এ টুকরোগুলো একসঙ্গে পড়া হয়। Trade-off লুকিয়ে ফেলা হয় না।
+KenaKata-তে refund, billing, staff access এবং integration-এর মতো sensitive কাজ আছে। শুধু valid session থাকলেই সব কাজ করা উচিত নয়। পরে backend একাধিক service-এ ভাগ হয়; internal request-ও caller identity ও permission ছাড়া trusted নয়। শেষে সব decision এক architecture-এ review করা হয়।
 
-## কী কী সমস্যা solve করব?
+## অধ্যায়
 
-- সংবেদনশীল কাজে শুধু একবার login থাকা
-- মানুষের credential আর service-এর credential গুলিয়ে ফেলা
-- পুরনো context-এর architecture নতুন product-এ আটকে রাখা
+| # | অধ্যায় | অগ্রগতি |
+| --- | --- | --- |
+| 24 | [MFA এবং Step-up Authentication](23-mfa-step-up/README.md) | Planned |
+| 25 | [Machine-to-Machine Authentication](24-machine-to-machine/README.md) | Planned |
+| 26 | [Capstone: পুরো KenaKata Security Architecture](26-capstone/README.md) | Planned |
 
-## কোন concepts শিখব?
-
-MFA, Step-up Authentication, Machine-to-Machine Authentication, architecture কেন বদলায়, আর পুরো production architecture।
-
-## Chapter list
-
-23. [MFA এবং Step-up Authentication](23-mfa-step-up/README.md)
-24. [Machine-to-Machine Authentication](24-machine-to-machine/README.md)
-25. [Context বদলালে Architecture কেন বদলায়?](25-context-and-architecture/README.md)
-26. [Capstone: পুরো KenaKata Security Architecture](26-capstone/README.md)
-
-## Season শেষে reader কী বুঝতে পারবে?
-
-- কোন কাজে step-up লাগে, আর সাধারণ session আলাদা নিয়ন্ত্রণ
-- মানুষের credential আর service-এর credential আলাদা
-- শেষ architecture-এর সীমানা: client, gateway, service, authorization, identity provider, আর connected application
-- প্রথম দোকানের password থেকে শুরু করে একটা কাজ এখন কোন নিয়ন্ত্রণের মধ্যে, সেটা ধরে ধরে বলা
-
-[সিরিজের সূচি](../../README.md)
+Final conceptual architecture: [product/architecture.md](../../product/architecture.md)।
