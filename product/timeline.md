@@ -1,141 +1,100 @@
-# Timeline
+# Product timeline
 
-KenaKata কীভাবে এগোয়, এই ফাইল সেটা। উদ্দেশ্য একটাই: কোন অধ্যায়ে কোন feature আগে থেকে আছে, সেটা যেন না ভাঙে।
+এই timeline বলে KenaKata-তে কোন capability কখন এসেছে। Chapter order শেখানোর order; product history এই timeline অনুসরণ করবে। Future feature-কে current capability হিসেবে ব্যবহার কোরো না।
 
-অধ্যায়ের ক্রম শেখানোর ক্রম। “এই জিনিসটা কি product-এ ইতিমধ্যে আছে?” — এই প্রশ্নে এই ফাইল জিতবে।
+## Product evolution
 
-দুটো জায়গায় শেখানোর ক্রম আর product-এর ক্রম এক নয়। Product-এর ক্রম বদলায় না।
-
-- Refresh token product-এ mobile app-এর সঙ্গে আসে। বিস্তারিত ব্যাখ্যা অধ্যায় ১৩–১৫-এ, SPA-র অধ্যায়ের পরে। SPA আসার সময় refresh token আগে থেকেই আছে। অধ্যায় ১১ বলতে পারে mobile client-এর কাছে এটা আছে। Rotation আর revocation সেখানে ব্যাখ্যা করবে না।
-- অধ্যায় ১৭–২১ OAuth, PKCE, আর OIDC শেখায়। তখন Google login আর বাইরের app-এর connection এখনো দাবি, চালু feature নয়। Google login চালু হয় অধ্যায় ২২-এ। বাইরের application যুক্ত হয় তার পরে, Season 2-এর শেষে।
-
-```text
-Simple E-commerce
+~~~text
+Single-store web application
         ↓
 Email + Password
         ↓
-Session + Cookie
+Server Session + Browser Cookie
         ↓
-Security Incident
+Browser Security Incidents
         ↓
-Mobile App
+Staff Mobile Application
         ↓
 Access Token + Refresh Token
         ↓
-SPA
+Browser SPA
         ↓
-Organization + Authorization
+Multi-tenant Organizations
         ↓
-Google Login
+Branches + Membership + Authorization
         ↓
-Third-party Integration
+Google Sign-in
         ↓
-MFA
+Third-party Application Integration
         ↓
-Microservices
+MFA + Step-up Authentication
+        ↓
+Service Separation + Machine Identity
         ↓
 Production Security Architecture
-```
+~~~
 
-## Simple E-commerce
+## Stage 1: Single-store application
 
-একটা server-rendered দোকান। Product, customer record, আর order। রাফির পোশাকের দোকান। Login-এর কোনো ডিজাইন এখনো নেই।
+রাফির একটি পোশাকের দোকানের জন্য server-rendered web application। Product, customer record এবং sale/order-এর basic record আছে। Login নেই। KenaKata তখন SaaS platform নয়।
 
-## Email + Password
+## Stage 2: Email and password
 
-দোকানের লোকজন email আর password দিয়ে ঢোকে। তখনো একটাই দোকান, অনেক tenant নয়।
+রাফি ও তার কর্মীরা sign in করতে পারে। Password storage ও verification-এর প্রশ্ন আসে। তখনো একটি business এবং একটি application।
 
-## Session + Cookie
+## Stage 3: Session and cookie
 
-Server একটা session রাখে। Browser সেই session-এর পরিচয় cookie-তে নিয়ে চলে। এটাই প্রথম website-এর login।
+Server authenticated session রাখে। Browser cookie দিয়ে session reference পাঠায়।
 
-## Security Incident
+## Stage 4: Browser security incidents
 
-ওই cookie session-এ আক্রমণ হয়। Hijacking, fixation, CSRF, আর XSS এই ধাপের ভাঙন। নতুন product নয়। Architecture তখনো একটা web application।
+Cookie/session ব্যবহারের পর session hijacking, fixation, CSRF, CORS এবং XSS-এর concern সামনে আসে। Application তখনো single-store system। Generic browser/API example-কে future SPA architecture বলে দেখিও না।
 
-## Mobile App
+## Stage 5–6: Mobile and tokens
 
-মালিক আর কর্মীদের জন্য mobile client আসে। Browser cookie আর একমাত্র রাস্তা থাকে না।
+Staff mobile client আসে। এটি customer shopping app নয়। Mobile API access-এর জন্য access token এবং নতুন access token পাওয়ার জন্য refresh token ব্যবহার করে। JWT access token-এর সম্ভাব্য format। এই first-party lifecycle-কে OAuth flow বলা যাবে না।
 
-## Access Token + Refresh Token
+## Stage 7: Browser SPA
 
-Mobile client access token আর refresh token ব্যবহার করে। JWT তখন access token-এর format হিসেবে আলোচনায় আসতে পারে। পুরনো website তার cookie session রাখতে পারে।
+Server-rendered web application-এর পাশাপাশি browser SPA আসে। SPA backend API-তে call করে; cross-origin request ও token storage-এর প্রশ্ন দেখা দেয়। Mobile refresh-token lifecycle আগে থেকেই আছে।
 
-## SPA
+## Stage 8–9: Multi-tenant SaaS, branches and authorization
 
-আসল website-এর পাশে একটা single-page application আসে। Token browser-এ কোথায় থাকবে, সেটা product-এর সমস্যা হয়। Refresh token আগে থেকেই আছে, কারণ mobile আগে এসেছে।
+KenaKata অন্য retail business-কে customer হিসেবে নেয়। প্রতিটি business একটি Organization। রাফির দোকানও একটি Organization হয়। Organization-এর একাধিক Branch হতে পারে। Employee-দের Membership, role ও BranchAccess দেওয়া হয়। Protected operation-এ tenant ownership, branch scope এবং action permission যাচাই করতে হয়।
 
-## Organization + Authorization
+## Stage 10: Google sign-in
 
-এক দোকান একটা organization হয়। অন্য ব্যবসাও যোগ দিতে পারে। Membership আর Owner, Admin, Member, Viewer role আসে। Product, customer, আর order একটা organization-এর। তাই “login করা আছে” আর যথেষ্ট নয়।
+Google identity provider; KenaKata relying party। ExternalIdentity mapping যুক্ত হয়। এটি third-party resource integration নয়।
 
-রাফির পোশাকের দোকান এখন একটা organization।
+## Stage 11: Third-party application integration
 
-## Google Login
+Organization external application connect করতে পারে। External application OAuth client; KenaKata protected resource-এর authorization server। এটি Google sign-in-এর উল্টো direction।
 
-User Google দিয়ে login করতে পারে। `ExternalIdentity` আসে। KenaKata relying party। Google identity provider। বাইরের application তখনো চালু feature নয়।
+## Stage 12: MFA and step-up
 
-## Third-party Integration
+Sensitive operation-এ existing session বা access token যথেষ্ট assurance দেয় না। Re-authentication বা MFA step-up প্রয়োজন হয়। Sensitive action-এর তালিকা [product.md](product.md)-এ।
 
-Organization বাইরের একটা application connect করতে পারে। `OAuthClient` আসে। ওই app-এর কাছে KenaKata authorization server। Google login-এর উল্টো দিক।
+## Stage 13–14: Service separation and production architecture
 
-## MFA
+Backend User, Commerce, Billing ও Notification service-এ ভাগ হয়। API gateway request route করে। Service-to-service request human session বা refresh token দিয়ে authenticate হয় না; ServiceIdentity লাগে। Final picture [architecture.md](architecture.md)-এ।
 
-সংবেদনশীল কাজে শুধু আগের login যথেষ্ট থাকে না। MFA আর step-up authentication product-এ আসে। কোন উপায়ে দ্বিতীয় ধাপ হবে, সেটা এখানে ধরা নেই। সংবেদনশীল কাজের তালিকা [product.md](product.md)-এ।
+## Chapter assumptions
 
-## Microservices
-
-Backend আর একটা process নয়। User, order, billing, আর notification service API gateway-এর পিছনে। Service একে অপরকে চেনায়। Product catalog-এর আলাদা service এই সিরিজে নেই।
-
-## Production Security Architecture
-
-উপরের টুকরোগুলো এক system: client, gateway, service, authorization, Google, OAuth client, আর সংবেদনশীল কাজে step-up। ছবিটা [architecture.md](architecture.md)। শুরুর অধ্যায়ের architecture এটা নয়।
-
-## কোন অধ্যায় কী ধরে নিতে পারে
-
-| অধ্যায় | যা ইতিমধ্যে আছে |
+| Chapter | Product state |
 | --- | --- |
-| ১ | শুধু দোকান। Authentication সমস্যা, সমাধান এখনো নয় |
-| ২ | সেই শুরুর দোকান। Authorization আলাদা প্রশ্ন। Organization এখনো নেই |
-| ৩ | Email আর password আছে |
-| ৪ | Session আর cookie আছে |
-| ৫–৬ | Cookie session আক্রান্ত। Session hijacking/fixation ও CSRF |
-| ৭ | CORS-এর generic browser/API scenario; KenaKata-র architecture এখনো single web application |
-| ৮ | XSS ও HttpOnly-এর সীমা; cookie session এখনও আছে |
-| ৯–১০ | Mobile app আছে। Access token এবং JWT format নিয়ে আলোচনা |
-| ১১ | SPA আছে। Mobile-এর refresh token আগে থেকে থাকতে পারে; cross-origin API call-এর CORS প্রসঙ্গ এখানে product-এ আসে |
-| ১২–১৫ | Token expiry, refresh, rotation, logout ও revocation |
-| ১৬ | Organization, membership, role, আর resource কার সেটা |
-| ১৭–২১ | Delegation শেখা হচ্ছে। Google login চালু নয়। বাইরের app-এর integration শেষ নয় |
-| ২২ | Google login চালু |
-| Season 2-এর শেষ | অধ্যায় ২২-এর পরে third-party integration চালু |
-| ২৩ | MFA আর step-up চালু |
-| ২৪ | Microservice আর machine-to-machine authentication চালু |
-| ২৫–২৬ | শেষ architecture বর্তমান ছবি হিসেবে আলোচনা করা যায় |
+| 1–2 | একটি দোকান; login নেই; Organization/Branch নেই |
+| 3 | Email/password যোগ হয়েছে |
+| 4 | Server session ও browser cookie আছে |
+| 5–8 | Browser session আছে; browser security incident ও control |
+| 9–10 | Staff mobile app ও access token আছে; JWT format শেখা হয় |
+| 11 | SPA আছে; mobile refresh token আগে থেকেই আছে |
+| 12–15 | Token lifecycle, refresh, rotation, logout ও revocation |
+| 16 | Multi-tenant Organization, Branch, Membership, role ও resource scope |
+| 17–21 | OAuth/OIDC শেখা; Google sign-in ও external integration এখনো live নয় |
+| 22 | Google sign-in চালু |
+| 23 | Third-party application integration চালু |
+| 24 | MFA ও step-up চালু |
+| 25 | Service separation ও machine identity |
+| 26 | Final architecture ও cross-cutting security review |
 
-
-
-## Chapter plan status (২০২৬-১০-২৭)
-
-অধ্যায় ১–১৬-এর পূর্ণাঙ্গ draft এখন repository-তে আছে। Chapter 7 CORS যোগ হওয়ার পর পুরোনো chapter reference-গুলোর নম্বর সংশোধন করা দরকার হয়েছিল; এই review-তে সেই cross-reference-গুলোও মিলিয়ে দেখা হচ্ছে। অধ্যায় ১৭–২৬ এখনো planning পর্যায়ে, তাই তাদের README-তে brief বা outline থাকতে পারে, পূর্ণাঙ্গ article নয়।
-
-| অধ্যায় | পরিকল্পিত শিরোনাম | মূল ফোকাস |
-| --- | --- | --- |
-| ৭ | CORS: Browser কোন Response পড়তে পারবে? | Origin, same-origin policy, preflight, credentials এবং CORS-এর সীমা |
-| ১২ | Token Expiration এবং Replay Window | Token lifetime, replay window ও layered control |
-| ১৩ | Refresh Token কেন? | Refresh lifecycle ও credential-এর গুরুত্ব |
-| ১৪ | Refresh Token Rotation এবং Reuse Detection | Rotation, reuse signal, race ও timeout recovery |
-| ১৫ | Logout, Revocation এবং Session Recovery | Local logout, server revocation ও incident recovery |
-| ১৬ | IDOR/BOLA এবং Authorization Design | Object-level ও tenant-level authorization |
-| ১৭ | OAuth 2.0 কেন? | Delegated authorization ও OAuth-এর সীমানা |
-| ১৮ | Authorization Code Flow এবং state | Flow sequence ও request/response correlation |
-| ১৯ | Redirect URI এবং Authorization Code Theft | Redirect validation ও code interception |
-| ২০ | PKCE | Code verifier/challenge ও public client |
-| ২১ | OIDC: OAuth-এর ওপর Identity Layer | ID Token, claims ও validation |
-| ২২ | Google Login এবং Token Validation | Google OIDC, token validation ও account linking |
-| ২৩ | MFA এবং Step-up Authentication | Sensitive action ও assurance |
-| ২৪ | Machine-to-Machine Authentication | Workload identity ও service credential |
-| ২৫ | Context বদলালে Architecture কেন বদলায়? | Threat model ও architecture trade-off synthesis |
-| ২৬ | Capstone: পুরো KenaKata Security Architecture | End-to-end architecture, abuse case ও residual risk |
-
-অধ্যায় ১৩–১৬-এর পূর্ণাঙ্গ draft আছে। অধ্যায় ১৭–২৬-এর সারিগুলো planning brief, পূর্ণাঙ্গ article নয়। OAuth-specific normative guidance অধ্যায় ১৭–২১-এ থাকবে। অধ্যায় ১৩–১৫-তে KenaKata-র first-party mobile refresh-token lifecycle শেখানো হবে; সেটিকে OAuth flow হিসেবে বর্ণনা করা হবে না।
+Chapter ordering ও product history-র conflict হলে timeline update করার আগে যাচাই করো। শুধু chapter order ঠিক রাখতে product history পাল্টাবে না।
