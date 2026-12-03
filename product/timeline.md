@@ -86,9 +86,9 @@ Backend User, Commerce, Billing ও Notification service-এ ভাগ হয়।
 | 3 | Email/password যোগ হয়েছে |
 | 4 | Server session ও browser cookie আছে |
 | 5–8 | Browser session আছে; browser security incident ও control |
-| 9–10 | Staff mobile app ও access token আছে; JWT format শেখা হয় |
-| 11 | SPA আছে; mobile refresh token আগে থেকেই আছে |
-| 12–15 | Token lifecycle, refresh, rotation, logout ও revocation |
+| 9–10 | Staff mobile app-এ access token ও refresh token দুটোই ব্যবহৃত হয়; access token/JWT-এর ভিত্তি শেখা হয় |
+| 11 | SPA আছে; mobile refresh token আগে থেকেই ব্যবহৃত হচ্ছে, তবে এর lifecycle এখনো বিস্তারিত শেখানো হয়নি |
+| 12–15 | Expiry/replay থেকে শুরু করে refresh token, rotation, logout ও revocation-এর lifecycle বিস্তারিত শেখা হয় |
 | 16 | Multi-tenant Organization, Branch, Membership, role ও resource scope |
 | 17–21 | OAuth/OIDC শেখা; Google sign-in ও external integration এখনো live নয় |
 | 22 | Google sign-in চালু |
