@@ -83,6 +83,12 @@ sequenceDiagram
 - Account linking ও Organization membership আলাদা রাখতে
 - Authentication success থেকে authorization success অনুমান না করতে
 
+## Security invariants
+
+1. ID Token validation ব্যর্থ হলে KenaKata session তৈরি হবে না।
+2. External identity mapping local User-কে identify করে; Organization Membership তৈরি বা grant করে না।
+3. Email একা local account-এর stable key নয়।
+
 ## এই অধ্যায়ে থাকবে না
 
 - OAuth client হিসেবে অন্য application-কে KenaKata access দেওয়া; অধ্যায় ২৩
