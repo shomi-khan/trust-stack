@@ -2,25 +2,25 @@
 
 **বাংলায় Authentication, Authorization এবং Web Security শেখার গল্পভিত্তিক সিরিজ।**
 
-একটা ছোট দোকানের অ্যাপ কীভাবে ধীরে ধীরে SaaS platform হয়, আর সেই পথে security-র কোন সমস্যাগুলো সামনে আসে? এই সিরিজে আমরা আরিফের সঙ্গে **KenaKata** তৈরি করতে করতে সেই প্রশ্নগুলোর উত্তর খুঁজি।
+একটি ছোট retail business-এর software কীভাবে multi-tenant SaaS platform হয়ে ওঠে, আর প্রতিটি product decision কীভাবে নতুন security boundary তৈরি করে? আরিফ, নীরা ও রাফির সঙ্গে KenaKata তৈরি করতে করতে সেই প্রশ্নগুলোর উত্তর খুঁজি।
 
-> **শেখার লক্ষ্য:** শুধু Session, JWT বা OAuth-এর সংজ্ঞা মুখস্থ করা নয়। নতুন application-এর authentication ও authorization architecture নিয়ে নিজে reasoning করতে শেখা।
+> **শেখার লক্ষ্য:** শুধু Session, JWT বা OAuth-এর সংজ্ঞা মুখস্থ করা নয়। বাস্তব business context-এ authentication ও authorization architecture নিয়ে নিজে reasoning করতে শেখা।
 
 ## এই প্রজেক্টে কী আছে?
 
 - ২৬ অধ্যায়ের পরিকল্পিত বাংলা technical series
-- Browser session ও cookie থেকে শুরু করে token, OAuth/OIDC এবং production security পর্যন্ত ধাপে ধাপে শেখা
-- গল্প, threat model, diagram এবং trade-off-ভিত্তিক ব্যাখ্যা
-- Security-সংক্রান্ত দাবির জন্য RFC, specification ও authoritative reference
-- একই fictional product universe, যাতে অধ্যায়গুলোর উদাহরণ পরস্পরের সঙ্গে সামঞ্জস্যপূর্ণ থাকে
+- Browser session ও cookie থেকে token, OAuth/OIDC এবং production security পর্যন্ত ধাপে ধাপে শেখা
+- একটি evolving multi-tenant retail operations SaaS-এর ধারাবাহিক গল্প
+- Threat model, trust boundary, Mermaid diagram এবং design trade-off-ভিত্তিক ব্যাখ্যা
+- RFC, specification ও authoritative security reference
 
 ### বর্তমান অগ্রগতি
 
 | Season | অধ্যায় | অবস্থা |
 | --- | --- | --- |
 | Season 1: Browser, Session এবং Token | ১–১৬ | Draft |
-| Season 2: OAuth, OIDC এবং Delegated Identity | ১৭–২২ | Planned |
-| Season 3: Production Security | ২৩–২৬ | Planned |
+| Season 2: OAuth, OIDC এবং Delegated Access | ১৭–২৩ | Planned |
+| Season 3: Production Security | ২৪–২৬ | Planned |
 
 **Status-এর অর্থ:** Draft মানে অধ্যায়ের লেখা আছে, কিন্তু প্রকাশের জন্য প্রস্তুত বলে ঘোষণা করা হয়নি। Planned মানে পূর্ণাঙ্গ chapter এখনো লেখা হয়নি।
 
@@ -28,27 +28,44 @@
 
 বাংলাভাষী junior software engineer-দের জন্য, যারা programming-এর বেসিক জানেন এবং HTTP ও REST API-এর সঙ্গে পরিচিত। Authentication, Authorization, Session, Cookie, JWT, OAuth, OIDC, CSRF, CORS ও XSS-এর নাম শুনেছেন, কিন্তু ধারণাগুলো কীভাবে একে অন্যের সঙ্গে সম্পর্কিত, সেটা পরিষ্কার করতে চান।
 
-এটি programming-এর প্রাথমিক কোর্স নয়, আবার কোনো নির্দিষ্ট framework বা security library-র implementation manual-ও নয়।
+এটি programming-এর প্রাথমিক কোর্স নয়, framework tutorial নয়, এবং hands-on lab collection-ও নয়।
+
+## KenaKata-র গল্প
+
+KenaKata একটি fictional multi-tenant retail operations SaaS। রাফির একটি পোশাকের দোকান দিয়ে গল্প শুরু। ব্যবসা বাড়ার সঙ্গে branch, employee, inventory, sale, refund এবং external integration আসে। নীরা business requirement আনে; আরিফ system design করে।
+
+একটি feature যোগ হলেই security boundary-ও বদলায়:
+
+- Employee login এলে identity ও password security আসে।
+- Browser session এলে cookie, hijacking, CSRF ও XSS-এর প্রশ্ন আসে।
+- Mobile ও SPA এলে token lifecycle এবং browser storage-এর প্রশ্ন আসে।
+- একাধিক Organization ও Branch এলে tenant isolation, membership, role এবং resource-level authorization আসে।
+- Google sign-in ও external app integration এলে identity federation ও delegated authorization আলাদা করে বুঝতে হয়।
+- Sensitive operation ও service separation এলে step-up এবং machine identity আসে।
+
+Canonical premise [product docs](product/README.md)-এ। Feature chronology [timeline](product/timeline.md)-এ।
 
 ## শেখানোর পদ্ধতি
 
-প্রতিটি অধ্যায় KenaKata-র একটি বাস্তবসম্মত সমস্যা দিয়ে শুরু হয়। সহজ সমাধানটি কোথায় ব্যর্থ হয়, সেই failure কী security risk তৈরি করে, এবং বিকল্প সমাধানের সুবিধা ও সীমাবদ্ধতা কী, তা ধাপে ধাপে দেখা হয়।
+প্রতিটি অধ্যায় একটি business বা engineering problem দিয়ে শুরু হয়। সহজ সমাধানটি কোথায় ব্যর্থ হয়, সেই failure কী security risk তৈরি করে, এবং বিকল্প design-এর সুবিধা ও সীমাবদ্ধতা কী, তা ধাপে ধাপে দেখা হয়।
 
-```text
-সমস্যা
+~~~text
+Business context
   ↓
-সহজ সমাধান
+Problem and threat
   ↓
-সমাধানের ব্যর্থতা
+Simple approach
   ↓
-Security risk
+Failure / security risk
   ↓
-উন্নত design
+How the mechanism works
   ↓
-Trade-off ও সীমাবদ্ধতা
-```
+Design decision
+  ↓
+Trade-off and limitation
+~~~
 
-মূল ফোকাস হলো security mental model, threat model, trust boundary এবং design trade-off। উদাহরণ ও diagram ধারণা পরিষ্কার করতে সাহায্য করবে; কোনো নির্দিষ্ট ভাষার runnable implementation এই সিরিজের লক্ষ্য নয়।
+মূল ফোকাস security mental model, threat model, trust boundary এবং design trade-off। Mermaid diagram ধারণা পরিষ্কার করে। Runnable implementation বা hands-on practice এই series-এর লক্ষ্য নয়।
 
 ## অধ্যায়সূচি
 
@@ -73,45 +90,46 @@ Trade-off ও সীমাবদ্ধতা
 | 15 | [Logout, Revocation এবং Session Recovery](series/season-1-browser-session-token/15-logout-revocation/README.md) | Draft |
 | 16 | [IDOR/BOLA এবং Authorization Design](series/season-1-browser-session-token/16-idor-bola-authorization/README.md) | Draft |
 
-### Season 2: OAuth, OIDC এবং Delegated Identity
+### Season 2: OAuth, OIDC এবং Delegated Access
 
 | # | অধ্যায় | অগ্রগতি |
 | --- | --- | --- |
 | 17 | [OAuth 2.0 কেন?](series/season-2-oauth-oidc/17-oauth/README.md) | Planned |
-| 18 | [Authorization Code Flow এবং `state`](series/season-2-oauth-oidc/18-authorization-code-state/README.md) | Planned |
+| 18 | [Authorization Code Flow এবং state](series/season-2-oauth-oidc/18-authorization-code-state/README.md) | Planned |
 | 19 | [Redirect URI এবং Authorization Code Theft](series/season-2-oauth-oidc/19-redirect-uri-code-theft/README.md) | Planned |
 | 20 | [PKCE](series/season-2-oauth-oidc/20-pkce/README.md) | Planned |
 | 21 | [OIDC: OAuth-এর ওপর Identity Layer](series/season-2-oauth-oidc/21-oidc/README.md) | Planned |
 | 22 | [Google Login এবং Token Validation](series/season-2-oauth-oidc/22-google-login/README.md) | Planned |
+| 23 | [Third-party Application এবং Delegated Authorization](series/season-2-oauth-oidc/23-third-party-integration/README.md) | Planned |
 
 ### Season 3: Production Security
 
 | # | অধ্যায় | অগ্রগতি |
 | --- | --- | --- |
-| 23 | [MFA এবং Step-up Authentication](series/season-3-production-security/23-mfa-step-up/README.md) | Planned |
-| 24 | [Machine-to-Machine Authentication](series/season-3-production-security/24-machine-to-machine/README.md) | Planned |
-| 25 | [Context বদলালে Architecture কেন বদলায়?](series/season-3-production-security/25-context-and-architecture/README.md) | Planned |
+| 24 | [MFA এবং Step-up Authentication](series/season-3-production-security/23-mfa-step-up/README.md) | Planned |
+| 25 | [Machine-to-Machine Authentication](series/season-3-production-security/24-machine-to-machine/README.md) | Planned |
 | 26 | [Capstone: পুরো KenaKata Security Architecture](series/season-3-production-security/26-capstone/README.md) | Planned |
 
 ## Repository guide
 
 | জায়গা | কী আছে |
 | --- | --- |
-| [`product/`](product/README.md) | KenaKata-র canonical product details, characters, timeline ও architecture |
-| [`references/`](references/README.md) | RFC, specification এবং security reference |
-| [`notes/glossary.md`](notes/glossary.md) | Security terminology-র সংক্ষিপ্ত glossary |
-| [`notes/misconceptions.md`](notes/misconceptions.md) | সিরিজে ভেঙে দেখা প্রচলিত ভুল ধারণা |
-| [`docs/code-example-policy.md`](docs/code-example-policy.md) | Code ও diagram ব্যবহারের নীতি |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Chapter লেখার সংক্ষিপ্ত নির্দেশনা |
-
-KenaKata-র কোনো feature কখন যুক্ত হয়েছে, তা যাচাই করতে [product timeline](product/timeline.md) দেখো। শেষ architecture-কে প্রথম অধ্যায় থেকেই চালু ধরে নেওয়া যাবে না।
+| [product/](product/README.md) | Canonical business, character, domain model, timeline ও architecture |
+| [docs/chapter-template.md](docs/chapter-template.md) | Chapter-এর narrative ও teaching structure |
+| [docs/content-roadmap.md](docs/content-roadmap.md) | Chapter mapping, migration ও review priorities |
+| [references/](references/README.md) | RFC, specification এবং security reference |
+| [notes/glossary.md](notes/glossary.md) | Security terminology |
+| [notes/misconceptions.md](notes/misconceptions.md) | প্রচলিত ভুল ধারণা |
+| [docs/code-example-policy.md](docs/code-example-policy.md) | Code ও diagram ব্যবহারের নীতি |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Chapter লেখার নির্দেশনা |
 
 ## লেখার নীতি
 
-- Security-সংক্রান্ত গুরুত্বপূর্ণ দাবির ক্ষেত্রে বর্তমান RFC, specification বা authoritative guidance যাচাই করো।
-- Browser behavior বা configuration বাস্তবে পরীক্ষা না করলে test result হিসেবে উপস্থাপন কোরো না।
-- প্রতিটি control-এর সীমাবদ্ধতা ও trade-off ব্যাখ্যা করো; কোনো technology-কে নিজে থেকেই নিরাপদ ধরে নিও না।
-- নতুন chapter লেখার আগে KenaKata-র canonical documents এবং [contribution guide](CONTRIBUTING.md) পড়ো।
+- Security claim-এর জন্য current RFC, specification বা authoritative guidance যাচাই করো।
+- নতুন terminology প্রথম ব্যবহারের সময় ব্যাখ্যা করো।
+- Browser behavior পরীক্ষা না করলে test result হিসেবে উপস্থাপন কোরো না।
+- প্রতিটি control-এর limitation ও trade-off ব্যাখ্যা করো।
+- Chapter-এর story ও example canonical product model এবং timeline-এর সঙ্গে মিলিয়ে লেখো।
 
 ## License
 
