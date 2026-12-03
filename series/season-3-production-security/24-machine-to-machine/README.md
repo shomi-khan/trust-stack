@@ -50,8 +50,9 @@ sequenceDiagram
     participant C as Commerce Workload
     participant B as Billing Service
     C->>B: Request + workload credential
-    B->>B: Validate issuer, identity, audience and expiry
-    B->>B: Authorize Commerce for requested action
+    B->>B: Validate credential using its defined trust rules
+    B->>B: Resolve authenticated workload identity
+    B->>B: Authorize identity for requested action and resource
     alt Identity and permission valid
         B-->>C: Process request
     else Invalid identity or permission
