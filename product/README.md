@@ -1,17 +1,26 @@
-# KenaKata
+# KenaKata product documents
 
-এই directory-তে গল্পের fictional product KenaKata সম্পর্কে canonical information রাখা হয়েছে। Chapter লেখার সময় এখানে তাকাতে হবে। নতুন করে কিছু বানিয়ে নিলে চলবে না।
+এই directory-তে series-এর fictional business ও system-এর canonical context আছে। Chapter লেখার আগে এগুলো পড়বে। নতুন business rule বা feature যোগ হলে সংশ্লিষ্ট নথিও update করতে হবে।
 
-| ফাইল | কী আছে |
+| ফাইল | Source of truth |
 | --- | --- |
-| [product.md](product.md) | KenaKata কী, কাদের জন্য, শেষ পর্যন্ত কী করতে পারে |
-| [characters.md](characters.md) | আরিফ, নীরা, রাফি |
-| [domain-model.md](domain-model.md) | সরল conceptual model আর role |
-| [timeline.md](timeline.md) | কোন ধাপে কোন feature এসেছে |
-| [architecture.md](architecture.md) | শেষ অবস্থার architecture |
+| [product.md](product.md) | Product-এর উদ্দেশ্য, customer, capability ও sensitive operation |
+| [characters.md](characters.md) | আরিফ, নীরা, রাফি এবং তাদের ভূমিকা |
+| [domain-model.md](domain-model.md) | Entity, ownership, relationship, role ও authorization invariant |
+| [timeline.md](timeline.md) | কোন chapter-এ কোন feature আগে থেকেই আছে |
+| [architecture.md](architecture.md) | Final conceptual architecture ও trust boundary |
 
-> কোনো chapter লেখার সময় KenaKata সম্পর্কে নতুন কোনো গুরুত্বপূর্ণ তথ্য যোগ করতে হলে এই directory-র relevant document-ও update করতে হবে।
+## Story premise
 
-Feature আগে থেকে আছে কি না, তার উত্তর [timeline.md](timeline.md)। [architecture.md](architecture.md) শেষ চেহারা। প্রথম অধ্যায়ের system ওই ছবি নয়।
+KenaKata একটি multi-tenant retail operations SaaS। রাফির একটি পোশাকের দোকান দিয়ে গল্প শুরু। ব্যবসা বাড়ে, branch ও employee বাড়ে, তারপর অন্য retail business-ও platform-এ আসে। নীরা business requirement আনে; আরিফ system design করে।
 
-কোনো গুরুত্বপূর্ণ তথ্য বদলালে এই directory-র সংশ্লিষ্ট canonical document, product timeline এবং প্রভাবিত chapter-এর উদাহরণ ও cross-reference একসঙ্গে update করো।
+Business complexity গল্পের সাজসজ্জা নয়। Branch, Organization, employee, inventory, sale, refund এবং external integration প্রত্যেকটি Authentication, Authorization বা Web Security-র বাস্তব প্রশ্ন তৈরি করে।
+
+## Consistency rules
+
+- [timeline.md](timeline.md) নির্ধারণ করে chapter-এর সময় product-এ কোন feature আছে।
+- [domain-model.md](domain-model.md) নির্ধারণ করে resource ownership, role ও scope।
+- [architecture.md](architecture.md) final state; শুরু থেকেই এই architecture আছে বলে দেখানো যাবে না।
+- Google sign-in এবং third-party application integration আলাদা flow।
+- Human identity এবং machine identity আলাদা।
+- Local assumption-কে canonical business rule বলে চালানো যাবে না।

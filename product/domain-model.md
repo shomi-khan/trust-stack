@@ -1,76 +1,89 @@
 # Domain model
 
-এটা blog series-এর conceptual model। এটা production database schema নয়।
+এটি series-এর conceptual model, production database schema নয়। Chapter-এ ছোট model দেখানো যাবে, কিন্তু এখানে নির্ধারিত ownership ও relationship-এর সঙ্গে বিরোধ করা যাবে না।
 
-অধ্যায় কোনো threat বোঝাতে একটা ছক আঁকতে পারে। সেই ছককে এখানকার canonical schema বানিয়ে ফেলবে না। নিচের নামগুলো ধারণা। Field শুধু সেইটুকু, যেটুকু না থাকলে অধ্যায়গুলো পরস্পরের সঙ্গে মিল হারায়।
+## মূল ধারণা
 
-## ধারণাগুলো
-
-| নাম | কী |
+| Entity | অর্থ |
 | --- | --- |
-| User | যে login করতে পারে। মালিক বা কর্মী |
-| Customer | দোকানের ক্রেতার রেকর্ড। ক্রেতা login করে না |
-| Organization | প্ল্যাটফর্মের একটা ছোট ব্যবসা। তার data-র সীমানা |
-| Membership | একজন user আর একটা organization-এর যোগ। এখানে role থাকে |
-| Team | এক organization-এর ভিতরে মানুষের দল। Team role দেয় না |
-| Product | organization যা বিক্রি করে |
-| Order | ওই organization-এর একটা বিক্রি |
-| Session | Cookie-র সময়ে server যে login-এর রেকর্ড রাখে |
-| OAuthClient | বাইরের সেই application, যে organization-এর resource নিয়ে কাজ করতে পারে |
-| ExternalIdentity | একজন user-এর সঙ্গে বাইরের identity provider-এর অ্যাকাউন্টের যোগ |
+| User | যে ব্যক্তি KenaKata-তে sign in করতে পারে |
+| Organization | একটি customer business-এর tenant boundary |
+| Membership | User ও Organization-এর সম্পর্ক; canonical role এখানে থাকে |
+| Branch | Organization-এর physical বা operational location |
+| BranchAccess | কোন Membership কোন Branch-এ কাজ করতে পারে তার scope |
+| Product | Organization-এর catalogue item |
+| Inventory | Branch-ভিত্তিক product stock |
+| Supplier | Organization-এর supplier record |
+| Customer | Organization-এর ক্রেতার record; series-এ login করে না |
+| Sale / Order | Organization-এর বিক্রয় বা order record |
+| Return / Refund | Sale বা Order-এর বিপরীতে ফেরত ও অর্থ ফেরতের record |
+| Session | Server-side login state; browser cookie session-কে reference করে |
+| OAuthClient | Organization কর্তৃক অনুমোদিত external application |
+| ExternalIdentity | User-এর সঙ্গে Google-এর মতো identity provider account-এর mapping |
+| ServiceIdentity | Backend service-এর নিজস্ব machine identity |
 
-Customer আর Team এই তালিকায় আছে, কারণ দোকান ক্রেতা রাখে আর পরে দল বানায়। বাকি নামগুলো সিরিজের মূল মডেল।
+## Relationship
 
-`Session`, `OAuthClient`, আর `ExternalIdentity` পরে দরকার হবে বলে নামগুলো আগে থেকেই ধরা। শুরুতে এগুলো বানানো নেই। কখন আসে, সেটা [timeline.md](timeline.md)।
-
-## সম্পর্ক
-
-```text
+~~~text
 User
   |
   +---- Membership ---- Organization
   |                         |
-  |                         +---- Team
+  |                         +---- Branch
+  |                         |       +---- Inventory
   |                         +---- Product
+  |                         +---- Supplier
   |                         +---- Customer
-  |                         +---- Order
+  |                         +---- Sale / Order
+  |                         +---- Return / Refund
   |                         +---- OAuthClient
   |
   +---- Session
-  |
   +---- ExternalIdentity
-```
 
-একজন user একাধিক organization-এর member হতে পারে। একটা membership একজন user আর একটা organization-এর।
+Membership ---- BranchAccess ---- Branch
 
-Product, customer, order, team, আর connected client একটা organization-এর। Organization আসার আগে এই ব্যবসার রেকর্ড একটাই দোকানের। পরে সেই দোকান রাফির organization হয়।
+ServiceIdentity ---- Service
+~~~
 
-Team-এ এমন user থাকে, যার ওই organization-এ membership আগে থেকেই আছে।
+একজন User একাধিক Organization-এর member হতে পারে। একটি Membership ঠিক একটি User ও একটি Organization-কে যুক্ত করে। Role Membership-এ থাকে, User-এর global profile-এ নয়।
 
-Session একজন user-এর। External identity-ও একজন user-এর। OAuth client একটা organization-এর প্রসঙ্গে connected।
+একটি Organization-এর একাধিক Branch থাকতে পারে। Branch সবসময় একটি Organization-এর। BranchAccess হলো Membership ও Branch-এর মধ্যকার association; এটি নির্ধারণ করে কোন Membership কোন Branch-এ কাজ করতে পারে। Organization-wide permission এবং branch-scoped permission এক জিনিস নয়।
 
-Order কোন product আর কোন customer-কে ধরে, সেটা সাধারণ দোকানের তথ্য। সেটা নিজে থেকে authorization-এর নিয়ম নয়।
+Product, Supplier, Customer, Sale/Order এবং OAuthClient একটি Organization-এর মালিকানাধীন। Inventory একটি Organization-এর Product এবং একটি Branch-এর সঙ্গে যুক্ত। Branch-specific Sale/Order-এর Branch-ও একই Organization-এর হতে হবে।
 
-## Role
+Session ও ExternalIdentity একজন User-এর সঙ্গে যুক্ত। OAuthClient একটি Organization-এর পক্ষে connect করা হয়। ServiceIdentity কোনো human User নয়; service-to-service call-এ ব্যবহৃত হয়।
 
-Role থাকে `Membership`-এ। Team-এ নয়। Token-এর ভিতরের একটা লেখাও আলাদা role-ব্যবস্থা নয়।
+## Canonical role
 
-```text
-Owner
-Admin
-Member
-Viewer
-```
+Canonical role-গুলো হলো:
 
-এই সরল মডেলে একটা organization-এ একজন Owner। Ownership হস্তান্তর করা যায়। সেই হস্তান্তর সংবেদনশীল কাজ।
+- Owner
+- Admin
+- Member
+- Viewer
 
-| Role | কী করতে পারে |
+এগুলোকে স্বয়ংক্রিয় inheritance-সহ strict hierarchy হিসেবে ধরে নেওয়া যাবে না। কোন role কী করতে পারবে, তা action, resource, Organization scope ও Branch scope-এর সঙ্গে মিলিয়ে নির্ধারণ করতে হবে।
+
+| Role | সাধারণ সীমা |
 | --- | --- |
-| Owner | Admin যা পারে তার সব, আর ownership হস্তান্তর, আর organization রাখা বা মুছে ফেলা |
-| Admin | দৈনন্দিন ব্যবস্থাপনা: member, Owner বাদে role বদল, setting, connected application, refund |
-| Member | Product, customer, আর order তৈরি ও বদল |
-| Viewer | Organization-এর তথ্য শুধু দেখে |
+| Owner | Admin-এর কাজ, ownership transfer, Organization বন্ধ করা এবং সর্বোচ্চ sensitive setting |
+| Admin | Member management, branch access, integration, operational settings এবং অনুমোদিত refund |
+| Member | নিজের Branch scope-এ product, inventory, customer ও sale/order পরিচালনা |
+| Viewer | অনুমোদিত Organization/Branch data read-only দেখা |
 
-এই ছক যাতে অধ্যায়গুলো পরস্পরের উল্টো না বলে। কোনো অধ্যায় একটা সূক্ষ্ম নিয়ম দেখাতে পারে, যেমন “member দিতে পারে শুধু Admin”। নতুন role বানাবে না। ক্ষমতার ক্রম Owner, তারপর Admin, তারপর Member, তারপর Viewer।
+এটি series-এর স্থিতিশীল teaching model, পূর্ণ permission matrix নয়। নির্দিষ্ট action বিশ্লেষণ করলে role, resource, scope এবং action আলাদা করে দেখাও। নতুন role তৈরি কোরো না।
 
-Token-এ role লেখা থাকলে সেটা membership-এর ইঙ্গিত হতে পারে। সেই লেখাই শেষ সিদ্ধান্ত নয়। Resource যেন ওই membership-এর organization-এর হয়, সেটা আলাদা করে দেখতে হয়। এই পার্থক্য অধ্যায় ১৫-এর বিষয়। এখানে নিয়মটা শুধু মিল রাখার জন্য।
+## Authorization invariant
+
+1. **Tenant isolation:** resource অবশ্যই authenticated context-এর Organization-এর হতে হবে এবং User-এর active Membership থাকতে হবে।
+2. **Branch scope:** branch-specific resource-এর ক্ষেত্রে BranchAccess বা Organization-wide authority যাচাই করতে হবে।
+3. **Action permission:** resource দেখা যায় বলেই edit, refund, export বা delete করা যাবে না।
+4. **Current authority:** token-এর role claim একা চূড়ান্ত authority নয়। Membership revoke হলে design-এ সেই পরিবর্তন কার্যকর হতে হবে।
+5. **Relationship integrity:** Branch, Inventory, Order বা Refund-এর ID জানলেই অন্য Organization-এর resource access পাওয়া যাবে না।
+
+এই invariant-গুলো IDOR/BOLA, token validation, OAuth scope এবং service authorization-এর chapter-এ ব্যবহার করতে হবে।
+
+## ইচ্ছাকৃতভাবে অনির্ধারিত
+
+পূর্ণ database schema, pricing plan, currency, tax model, inventory reservation algorithm, branch hierarchy-এর গভীরতা এবং সব action-এর permission matrix এই series-এর scope নয়। Chapter-এ detail দরকার হলে local scenario assumption হিসেবে স্পষ্ট করো।
