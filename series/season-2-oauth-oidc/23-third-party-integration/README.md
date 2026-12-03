@@ -49,15 +49,19 @@ OAuth এখানে delegated authorization-এর framework। তবে OAut
 ~~~mermaid
 sequenceDiagram
     participant A as Organization Admin
+    participant B as Admin Browser
     participant C as External Client
     participant AS as KenaKata Authorization Server
     participant RS as KenaKata Resource API
-    A->>C: Connect KenaKata
-    C->>AS: Authorization request (client, redirect, scope)
+    A->>C: Choose Connect KenaKata
+    C-->>B: Redirect to authorization endpoint
+    B->>AS: Authorization request (client, redirect, scope)
     AS->>AS: Authenticate actor and check Organization authority
-    AS-->>A: Show requested access and Organization context
-    A->>AS: Approve or deny
-    AS-->>C: Authorization response
+    AS-->>B: Show requested access and Organization context
+    A->>B: Approve or deny
+    B->>AS: Submit consent decision
+    AS-->>B: Redirect with authorization response
+    B->>C: Client callback with authorization code
     C->>AS: Exchange authorization code (PKCE)
     AS-->>C: Access token
     C->>RS: API request with access token
