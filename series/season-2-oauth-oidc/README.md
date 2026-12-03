@@ -1,40 +1,32 @@
-# Season 2 — OAuth, OIDC এবং Delegated Identity
+# Season 2: OAuth, OIDC এবং Delegated Access
 
-অধ্যায় ১৭–২২। অধ্যায় ১৭–২২-এর brief প্রস্তুত; পূর্ণাঙ্গ article লেখা বাকি।
+এই season-এ KenaKata-র identity boundary ও external application-এর সঙ্গে relationship তৈরি হয়। OAuth এবং OIDC কাছাকাছি হলেও তাদের উদ্দেশ্য এক নয়।
 
-Product-এর তথ্য [product/](../../product/README.md)-এ। Google login আর বাইরের application কখন চালু হয়, সেটা [timeline](../../product/timeline.md)-এ। এই season-এর শুরুতে দুটোই এখনো দাবি, চালু feature নয়।
+## এই season-এ কী শিখবে
 
-## এই Season কেন পড়ব?
+- OAuth 2.0 কেন delegated authorization-এর জন্য দরকার
+- Authorization Code flow, state, redirect URI এবং PKCE
+- OAuth ও OpenID Connect-এর পার্থক্য
+- Google sign-in-এ identity provider ও relying party-র ভূমিকা
+- Organization-এর external application-কে সীমিত access দেওয়া
+- Scope, consent, token validation এবং resource authorization-এর boundary
 
-Season 1-এ KenaKata নিজের password আর নিজের token সামলায়। এবার অন্য প্রশ্ন। কোনো app-কে দোকানের password না দিয়ে সীমিত access দিতে হয়। আবার user চায় Google দিয়ে ঢুকতে।
+## গল্পের progression
 
-OAuth 2.0 আর OIDC এই দুই দাবির ভাষা। Google login আলাদা জাদু নয়। ওই ডিজাইনের একটা ব্যবহার।
+KenaKata-র staff Google account দিয়ে sign-in করতে চায়। এটি user identity federation। আলাদা requirement-এ একটি Organization inventory/reporting application connect করতে চায়। এখানে KenaKata authorization server, আর external application OAuth client।
 
-## কী কী সমস্যা solve করব?
+**এই দুটি flow এক নয়:** Google sign-in-এ KenaKata Google-এর কাছে identity যাচাই করে; third-party integration-এ external application KenaKata-র protected resource-এ access চায়।
 
-- Password না দিয়ে অন্য app-কে access দেওয়া
-- মাঝপথে code চুরি হওয়া, আর redirect ঠিকানা ভুল হওয়া
-- Mobile বা SPA-র মতো client, যে নিজে secret লুকিয়ে রাখতে পারে না
-- Access পাওয়া আর user কে সেটা জানা, দুটোকে এক করে ফেলা
+## অধ্যায়
 
-## কোন concepts শিখব?
+| # | অধ্যায় | অগ্রগতি |
+| --- | --- | --- |
+| 17 | [OAuth 2.0 কেন?](17-oauth/README.md) | Planned |
+| 18 | [Authorization Code Flow এবং state](18-authorization-code-state/README.md) | Planned |
+| 19 | [Redirect URI এবং Authorization Code Theft](19-redirect-uri-code-theft/README.md) | Planned |
+| 20 | [PKCE](20-pkce/README.md) | Planned |
+| 21 | [OIDC: OAuth-এর ওপর Identity Layer](21-oidc/README.md) | Planned |
+| 22 | [Google Login এবং Token Validation](22-google-login/README.md) | Planned |
+| 23 | [Third-party Application এবং Delegated Authorization](23-third-party-integration/README.md) | Planned |
 
-OAuth, Authorization Code, `state`, redirect URI, PKCE, OIDC, ID Token, Access Token, Google Login।
-
-## Chapter list
-
-17. [OAuth 2.0 কেন?](17-oauth/README.md)
-18. [Authorization Code Flow এবং `state`](18-authorization-code-state/README.md)
-19. [Redirect URI এবং Authorization Code Theft](19-redirect-uri-code-theft/README.md)
-20. [PKCE](20-pkce/README.md)
-21. [OIDC: OAuth-এর ওপর Identity Layer](21-oidc/README.md)
-22. [Google Login এবং Token Validation](22-google-login/README.md)
-
-## Season শেষে reader কী বুঝতে পারবে?
-
-- OAuth 2.0 দিয়ে সীমিত access দেওয়া যায়। এটা একা “user কে” বলে দেয় না
-- `state`, redirect URI, আর PKCE কেন আলাদা আলাদা সমস্যার জন্য
-- ID token কী যোগ করে, আর access token থেকে সেটা আলাদা কোথায়
-- Google একটা external identity provider। বাইরের application KenaKata-র OAuth client
-
-[সিরিজের সূচি](../../README.md)
+**Continuity note:** Chapter 17–21 protocol ও design শেখায়; Google sign-in বা external integration তখনো live product feature নয়। Google sign-in Chapter 22-এ, third-party integration Chapter 23-এ আসে।
